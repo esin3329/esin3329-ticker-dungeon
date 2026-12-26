@@ -126,6 +126,15 @@ function fmtMoney(v: number): string {
   return `$${v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function fmtPct(v: number): string {
   const p = v * 100;
   return `${p >= 0 ? '+' : ''}${p.toFixed(1)}%`;
@@ -496,7 +505,7 @@ function renderTitle(): string {
       (e, i) => `
       <tr class="${e.steam_id === state.steamId ? 'me' : ''}">
         <td>#${i + 1}</td>
-        <td>${e.steam_id}</td>
+        <td>${escapeHtml(e.steam_id)}</td>
         <td>${fmtMoney(e.net_worth)}</td>
         <td>W${e.survived_waves}</td>
       </tr>`
@@ -792,7 +801,7 @@ function renderResult(): string {
       (e, i) => `
       <tr class="${e.steam_id === state.steamId ? 'me' : ''}">
         <td>#${i + 1}</td>
-        <td>${e.steam_id}</td>
+        <td>${escapeHtml(e.steam_id)}</td>
         <td>${fmtMoney(e.net_worth)}</td>
         <td>W${e.survived_waves}</td>
       </tr>`
